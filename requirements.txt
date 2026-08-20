@@ -1,0 +1,5 @@
+streamlit>=1.28
+scikit-learn>=1.3
+joblib>=1.3
+# pandas et PyYAML : souvent déjà présents (system-site-packages)
+# sinon : pandas>=2.0 pyyaml>=6.0

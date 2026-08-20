@@ -1,0 +1,9 @@
+{
+  "mae_test": 0.0999229596714283,
+  "r2_test": 0.39444397042260826,
+  "n_train": 1395,
+  "n_test": 465,
+  "feature_dim": 10,
+  "curve_points": 7,
+  "architecture": "(32, 16) ReLU + StandardScaler"
+}

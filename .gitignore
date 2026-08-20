@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/
+logs/*.json
+output/
+data/server.db
+.DS_Store
+# On versionne le modèle entraîné pour la démo ; décommente pour ignorer :
+# models/*.joblib

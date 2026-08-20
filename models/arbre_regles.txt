@@ -1,0 +1,13 @@
+|--- jours_depuis_activite <= 1.50
+|   |--- class: Normal
+|--- jours_depuis_activite >  1.50
+|   |--- part_jours_zero <= 0.55
+|   |   |--- std_quotidien <= 3.49
+|   |   |   |--- soumis_total <= 44.50
+|   |   |   |   |--- class: À surveiller
+|   |   |   |--- soumis_total >  44.50
+|   |   |   |   |--- class: À surveiller
+|   |   |--- std_quotidien >  3.49
+|   |   |   |--- class: Anormal
+|   |--- part_jours_zero >  0.55
+|   |   |--- class: Anormal

@@ -1,0 +1,45 @@
+# Configuration du suivi de collecte — prototype INS Cameroun
+enquete:
+  code: "ECAM-PROTO"
+  nom: "Enquête pilote : suivi de collecte"
+  date_debut: "2026-07-01"
+  date_fin_prevue: "2026-08-15"
+
+# D'où viennent les données ?
+#   csv         = fichiers locaux (démo)
+#   sqlite      = mini-serveur local (simule la BDD INS) — python init_demo_db.py
+#   mysql       = serveur INS réel (lecture seule, URL dans INS_DATABASE_URL)
+#   postgresql  = idem, PostgreSQL
+source:
+  type: csv
+
+seuils:
+  # En dessous de ce taux (0–1), la zone est signalée "en retard"
+  taux_alerte: 0.70
+  # Jours sans nouvelle soumission avant alerte enquêteur
+  jours_inactivite: 3
+
+chemins:
+  collecte: "data/sample/collecte.csv"
+  objectifs: "data/sample/objectifs.csv"
+  sqlite: "data/server.db"
+  logs: "logs"
+
+# Utilisé si source.type = mysql ou postgresql
+database:
+  url_env: INS_DATABASE_URL
+  table_collecte: collecte
+  table_objectifs: objectifs
+  # Si les colonnes INS n'ont pas les mêmes noms, décommenter et adapter
+  # les alias (AS ...) pour respecter le contrat du pipeline :
+  # sql_collecte: >
+  #   SELECT date_soumission AS date,
+  #          libelle_region AS region,
+  #          id_agent AS enqueteur_id,
+  #          nb_fiches AS questionnaires_soumis,
+  #          statut
+  #   FROM v_collecte_quotidienne
+  # sql_objectifs: >
+  #   SELECT libelle_region AS region,
+  #          cible AS objectif_questionnaires
+  #   FROM objectifs_enquete
